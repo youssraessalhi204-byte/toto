@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Particularités de la Placentation chez les Animaux Domestiques</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        #presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            perspective: 1500px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotateY(90deg);
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            color: #fff;
+        }
+
+        .slide.active {
+            transform: translate(-50%, -50%) rotateY(0deg) scale(1);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide.prev {
+            transform: translate(-50%, -50%) rotateY(-90deg) scale(0.8);
+            opacity: 0;
+        }
+
+        .slide.next {
+            transform: translate(-50%, -50%) rotateY(90deg) scale(0.8);
+            opacity: 0;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(45deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+
+        h3 {
+            font-size: 1.8em;
+            margin: 25px 0 15px 0;
+            color: #00ff88;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #a0d8ef;
+        }
+
+        .author-info {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2em;
+            color: #88c0d0;
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            padding: 15px 20px;
+            margin: 15px 0;
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 5px solid #00d4ff;
+            border-radius: 10px;
+            font-size: 1.3em;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .content-list li:nth-child(1) { animation-delay: 0.1s; }
+        .content-list li:nth-child(2) { animation-delay: 0.2s; }
+        .content-list li:nth-child(3) { animation-delay: 0.3s; }
+        .content-list li:nth-child(4) { animation-delay: 0.4s; }
+        .content-list li:nth-child(5) { animation-delay: 0.5s; }
+        .content-list li:nth-child(6) { animation-delay: 0.6s; }
+        .content-list li:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px) rotateY(-20deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0) rotateY(0);
+                opacity: 1;
+            }
+        }
+
+        .content-list li:hover {
+            transform: translateX(10px) scale(1.02);
+            background: rgba(0, 212, 255, 0.2);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .text-content {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+            color: #e5e9f0;
+        }
+
+        .text-content strong {
+            color: #00ff88;
+        }
+
+        .visual-element {
+            width: 100%;
+            height: 300px;
+            margin: 30px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .placenta-3d {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, #ff6b9d 0%, #c44569 50%, #8b2e5f 100%);
+            border-radius: 50%;
+            position: relative;
+            animation: rotate3D 8s linear infinite, pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 50px rgba(255, 107, 157, 0.6), inset 0 0 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes rotate3D {
+            from { transform: rotateY(0deg) rotateX(10deg); }
+            to { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .vessel {
+            position: absolute;
+            background: linear-gradient(90deg, #ff6b9d, #ff8fab);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+        }
+
+        .vessel-1 {
+            width: 150px;
+            height: 8px;
+            top: 30%;
+            left: -20px;
+            transform: rotate(-15deg);
+        }
+
+        .vessel-2 {
+            width: 120px;
+            height: 6px;
+            bottom: 35%;
+            right: -15px;
+            transform: rotate(20deg);
+        }
+
+        .vessel-3 {
+            width: 100px;
+            height: 7px;
+            top: 60%;
+            left: -10px;
+            transform: rotate(10deg);
+        }
+
+        .animal-silhouette {
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animal-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .animal-2 { top: 15%; right: 15%; animation-delay: 1s; }
+        .animal-3 { bottom: 20%; left: 20%; animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            font-size: 1.2em;
+        }
+
+        .comparison-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .comparison-table tr:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .diagram-3d {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            perspective: 1000px;
+        }
+
+        .layer {
+            width: 150px;
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            transform-style: preserve-3d;
+            animation: layerFloat 3s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .layer-mother {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            animation-delay: 0s;
+        }
+
+        .layer-placenta {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation-delay: 0.5s;
+        }
+
+        .layer-fetus {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            animation-delay: 1s;
+        }
+
+        @keyframes layerFloat {
+            0%, 100% { transform: translateZ(0px) rotateY(0deg); }
+            50% { transform: translateZ(30px) rotateY(10deg); }
+        }
+
+        .arrow-3d {
+            font-size: 40px;
+            color: #00ff88;
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 30px;
+            color: white;
+            font-size: 1.2em;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .bullet-point {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.15em;
+            line-height: 1.6;
+        }
+
+        .bullet-point::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-size: 1.5em;
+        }
+
+        .highlight-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .network-3d {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .network-node {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            animation: nodeRotate 4s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .node-immunity {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .node-pathogen {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation-delay: 1s;
+        }
+
+        .node-risk {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            animation-delay: 2s;
+        }
+
+        @keyframes nodeRotate {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+        }
+
+        .bibliography-item {
+            padding: 15px;
+            margin: 15px 0;
+            background: rgba(0, 212, 255, 0.05);
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            font-size: 1.1em;
+        }
+
+        .book-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 1.5em;
+            animation: bookStack 2s ease-in-out infinite;
+        }
+
+        @keyframes bookStack {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .placenta-model {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+            animation: rotate3D 10s linear infinite;
+        }
+
+        .placenta-diffuse {
+            background: radial-gradient(circle, #ff6b9d 0%, #c44569 100%);
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .placenta-zonaire {
+            background: linear-gradient(90deg, #ff6b9d 0%, #c44569 50%, #ff6b9d 100%);
+            border-radius: 20px;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .placenta-discoidal {
+            background: radial-gradient(circle, #ff6b9d 0%, #c44569 50%, #8b2e5f 100%);
+            border-radius: 10px;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 40px rgba(255, 107, 157, 0.6);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .microvillosity {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: #00ff88;
+            border-radius: 2px;
+            animation: villosityWave 2s ease-in-out infinite;
+        }
+
+        @keyframes villosityWave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.3); }
+        }
+
+        .blood-flow {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff0000;
+            border-radius: 50%;
+            animation: flowMove 3s linear infinite;
+        }
+
+        @keyframes flowMove {
+            0% { transform: translate(0, 0); opacity: 1; }
+            100% { transform: translate(200px, 100px); opacity: 0; }
+        }
+
+        .conclusion-circle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px auto;
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .conclusion-icon {
+            position: absolute;
+            font-size: 60px;
+            animation: circleRotate 10s linear infinite;
+        }
+
+        @keyframes circleRotate {
+            from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+
+        .question-box {
+            text-align: center;
+            font-size: 1.8em;
+            color: #00ff88;
+            margin-top: 40px;
+            animation: questionPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes questionPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div id="presentation-container">
+        <!-- Slide 1: Titre Principal -->
+        <div class="slide active" data-slide="1">
+            <h1>Les Particularités de la Placentation chez les Animaux Domestiques</h1>
+            <p class="subtitle">Exploration des types de placentas et leurs implications pour la reproduction animale</p>
+            
+            <div class="visual-element">
+                <div class="placenta-3d">
+                    <div class="vessel vessel-1"></div>
+                    <div class="vessel vessel-2"></div>
+                    <div class="vessel vessel-3"></div>
+                </div>
+                <div class="animal-silhouette animal-1">🐴</div>
+                <div class="animal-silhouette animal-2">🐕</div>
+                <div class="animal-silhouette animal-3">🐄</div>
+            </div>
+            
+            <div class="author-info">
+                <p><strong>Auteur :</strong> Présentation IA</p>
+                <p><strong>Date :</strong> 15 novembre 2025</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Table des Matières -->
+        <div class="slide" data-slide="2">
+            <h2>📋 Sommaire</h2>
+            <ul class="content-list">
+                <li>1️⃣ Introduction</li>
+                <li>2️⃣ Rappels Fondamentaux sur le Placenta</li>
+                <li>3️⃣ Classification et Comparaison des Placentas des Principales Espèces Domestiques</li>
+                <li>4️⃣ Aspects Fonctionnels et Conséquences Pratiques</li>
+                <li>5️⃣ Conclusion</li>
+                <li>6️⃣ Annexes</li>
+                <li>7️⃣ Bibliographie</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Introduction -->
+        <div class="slide" data-slide="3">
+            <h2>🔬 Introduction</h2>
+            <div class="text-content">
+                <p>La <strong>placentation</strong> est un processus essentiel pour la survie et le développement de l'embryon et du fœtus chez les mammifères. Elle varie selon les espèces, reflétant des adaptations évolutives aux environnements et modes de vie.</p>
+            </div>
+            
+            <div class="highlight-box">
+                <h3>🎯 Objectif de cette présentation :</h3>
+                <p class="text-content">Détailler les particularités de la placentation chez les principales espèces domestiques (ongulés, carnivores, rongeurs) et leurs implications pratiques en élevage et santé animale.</p>
+            </div>
+
+            <div class="visual-element">
+                <div style="display: flex; justify-content: space-around; align-items: center; width: 100%;">
+                    <div style="font-size: 60px; animation: float 3s ease-in-out infinite;">🥚</div>
+                    <div class="arrow-3d">→</div>
+                    <div style="font-size: 60px; animation: float 3s ease-in-out infinite; animation-delay: 1s;">🫀</div>
+                    <div class="arrow-3d">→</div>
+                    <div style="font-size: 60px; animation: float 3s ease-in-out infinite; animation-delay: 2s;">🐾</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Rappels Fondamentaux -->
+        <div class="slide" data-slide="4">
+            <h2>📚 Rappels Fondamentaux sur le Placenta</h2>
+            
+            <h3>Définition et Rôles :</h3>
+            <div class="bullet-point">Organe temporaire reliant la mère au fœtus pour les échanges nutritifs, gazeux (O₂/CO₂) et élimination des déchets.</div>
+            <div class="bullet-point"><strong>Fonction endocrine :</strong> Production d'hormones comme la progestérone pour maintenir la gestation.</div>
+            <div class="bullet-point"><strong>Barrière immunitaire :</strong> Protège le fœtus des agents pathogènes maternels tout en permettant le transfert d'anticorps.</div>
+
+            <h3>Critères de Classification :</h3>
+            <div class="bullet-point"><strong>Forme</strong> (diffuse, zonaire, discoïdale)</div>
+            <div class="bullet-point"><strong>Histologie</strong> (couches tissulaires : épithélio-chorial, endothélio-chorial, hémochorial)</div>
+            <div class="bullet-point"><strong>Décidualisation</strong> (réaction maternelle au placenta)</div>
+
+            <div class="diagram-3d">
+                <div class="layer layer-mother">Mère</div>
+                <div class="arrow-3d">⇄</div>
+                <div class="layer layer-placenta">Placenta</div>
+                <div class="arrow-3d">⇄</div>
+                <div class="layer layer-fetus">Fœtus</div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Classification -->
+        <div class="slide" data-slide="5">
+            <h2>🔍 Classification et Comparaison des Placentas</h2>
+            
+            <div class="highlight-box">
+                <h3>3.1. Placenta Épithélio-chorial et Déclive</h3>
+                <p class="text-content">Les Ongulés (Jument, Truie, Brebis/Vache) – Moins invasif, avec plusieurs couches tissulaires.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>3.2. Placenta Endothélio-chorial</h3>
+                <p class="text-content">Les Carnivores (Chienne et Chatte) – Plus invasif, atteignant l'endothélium maternel.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>3.3. Placenta Hémochorial</h3>
+                <p class="text-content">Les Rongeurs et l'Humain – Le plus invasif, avec contact direct entre sang maternel et fœtal.</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="font-size: 1.3em; color: #00d4ff;">📊 Tableau récapitulatif disponible en Annexes</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Placenta Épithélio-chorial -->
+        <div class="slide" data-slide="6">
+            <h2>🐴 Placenta Épithélio-chorial</h2>
+            
+            <div class="highlight-box">
+                <h3>Jument 🐴</h3>
+                <div class="bullet-point">Forme diffuse, avec microvillosités pour maximiser les échanges</div>
+                <div class="bullet-point">Présence d'<strong>Endométrial Cups</strong> (structures temporaires produisant des gonadotrophines)</div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Truie 🐷</h3>
+                <div class="bullet-point">Forme diffuse, surface plissée pour une grande aire d'échange</div>
+                <div class="bullet-point">Gestation courte (114 jours)</div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Ruminants (Brebis/Vache) 🐄🐑</h3>
+                <div class="bullet-point">Forme cotylédonaire, avec <strong>placentomes</strong> (unités d'échange)</div>
+                <div class="bullet-point">Décidualisation limitée, facilitant la délivrance</div>
+            </div>
+
+            <div class="placenta-model">
+                <div class="placenta-diffuse"></div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Placenta Endothélio-chorial -->
+        <div class="slide" data-slide="7">
+            <h2>🐕 Placenta Endothélio-chorial</h2>
+            
+            <h3>Chienne et Chatte 🐕🐈</h3>
+            
+            <div class="bullet-point">Forme <strong>zonaire</strong> (ceinture autour du fœtus)</div>
+            <div class="bullet-point">Érosion plus profonde dans l'endomètre maternel</div>
+            <div class="bullet-point">Décidualisation présente → peut compliquer la parturition (risque de rétention placentaire)</div>
+            
+            <div class="highlight-box">
+                <h3>✅ Avantages :</h3>
+                <p class="text-content">Meilleur transfert d'anticorps</p>
+                
+                <h3>⚠️ Inconvénients :</h3>
+                <p class="text-content">Sensibilité accrue aux infections</p>
+            </div>
+
+            <div class="placenta-model">
+                <div class="placenta-zonaire"></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Placenta Hémochorial -->
+        <div class="slide" data-slide="8">
+            <h2>🐭 Placenta Hémochorial</h2>
+            
+            <h3>Rongeurs et Humains 🐰👤</h3>
+            
+            <div class="bullet-point">Forme <strong>discoïdale</strong> (plaques multiples)</div>
+            <div class="bullet-point">Contact direct entre sang maternel et fœtal pour des échanges très efficaces</div>
+            <div class="bullet-point">Transfert d'immunoglobulines facilité</div>
+            <div class="bullet-point">⚠️ Risque accru de transmission de pathogènes</div>
+            
+            <div class="highlight-box">
+                <p class="text-content"><strong>Note :</strong> Chez les animaux domestiques, les rongeurs (ex. : lapins) ont ce type, mais moins courants en élevage intensif.</p>
+            </div>
+
+            <div class="placenta-model">
+                <div class="placenta-discoidal">
+                    <div class="blood-flow" style="top: 20%; left: 20%;"></div>
+                    <div class="blood-flow" style="top: 40%; left: 40%; animation-delay: 1s;"></div>
+                    <div class="blood-flow" style="top: 60%; left: 60%; animation-delay: 2s;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Aspects Fonctionnels -->
+        <div class="slide" data-slide="9">
+            <h2>⚙️ Aspects Fonctionnels et Conséquences Pratiques</h2>
+            
+            <h3>🛡️ Transfert d'Immunité :</h3>
+            <div class="text-content">Le placenta influence le passage des anticorps ; importance du <strong>colostrum</strong> pour les espèces avec placenta moins perméable (ex. : ruminants).</div>
+
+            <h3>🏥 Conséquences Obstétricales :</h3>
+            <div class="bullet-point"><strong>Délivrance :</strong> Facile chez les ruminants, risquée chez les carnivores</div>
+            <div class="bullet-point"><strong>Rétentions placentaires :</strong> Fréquentes chez les vaches et truies</div>
+            <div class="bullet-point"><strong>Gestations gémellaires :</strong> Plus communes chez les espèces avec placenta diffuse (truies)</div>
+
+            <h3>🦠 Transfert de Pathogènes :</h3>
+            <div class="text-content">La perméabilité varie ; ex. : Hémochorial favorise les zoonoses</div>
+
+            <div class="network-3d">
+                <div class="network-node node-immunity">🛡️</div>
+                <div class="arrow-3d">⇄</div>
+                <div class="network-node node-pathogen">🦠</div>
+                <div class="arrow-3d">⇄</div>
+                <div class="network-node node-risk">⚠️</div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide" data-slide="10">
+            <h2>🎯 Conclusion</h2>
+            
+            <div class="text-content">
+                <p>La <strong>diversité de la placentation</strong> chez les animaux domestiques influence directement la physiologie de la gestation, la santé maternelle et fœtale, ainsi que les pratiques d'élevage.</p>
+                
+                <p style="margin-top: 20px;">Comprendre ces particularités aide à <strong>prévenir les complications</strong> et à <strong>optimiser la reproduction</strong>.</p>
+            </div>
+
+            <div class="conclusion-circle">
+                <div class="conclusion-icon" style="animation-delay: 0s;">🐴</div>
+                <div class="conclusion-icon" style="animation-delay: 2s;">🐕</div>
+                <div class="conclusion-icon" style="animation-delay: 4s;">🐄</div>
+                <div class="conclusion-icon" style="animation-delay: 6s;">🐷</div>
+                <div class="conclusion-icon" style="animation-delay: 8s;">🐑</div>
+                <div style="font-size: 80px;">🫀</div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🔬 Perspectives :</h3>
+                <p class="text-content">Recherche sur les placentas artificiels ou les biotechnologies pour améliorer la fertilité.</p>
+            </div>
+
+            <div class="question-box">
+                ❓ Quelles avancées futures ? ❓
+            </div>
+        </div>
+
+        <!-- Slide 11: Annexes -->
+        <div class="slide" data-slide="11">
+            <h2>📎 Annexes</h2>
+            
+            <h3>Tableau récapitulatif des types de placentation :</h3>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Espèce</th>
+                        <th>Type</th>
+                        <th>Forme</th>
+                        <th>Particularités</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🐴 Jument</td>
+                        <td>Épithélio-chorial</td>
+                        <td>Diffuse</td>
+                        <td>Endométrial Cups</td>
+                    </tr>
+                    <tr>
+                        <td>🐷 Truie</td>
+                        <td>Épithélio-chorial</td>
+                        <td>Diffuse</td>
+                        <td>Surface plissée</td>
+                    </tr>
+                    <tr>
+                        <td>🐄🐑 Vache/Brebis</td>
+                        <td>Épithélio-chorial</td>
+                        <td>Cotylédonaire</td>
+                        <td>Placentomes</td>
+                    </tr>
+                    <tr>
+                        <td>🐕🐈 Chienne/Chatte</td>
+                        <td>Endothélio-chorial</td>
+                        <td>Zonaire</td>
+                        <td>Décidualisation</td>
+                    </tr>
+                    <tr>
+                        <td>🐰 Rongeurs</td>
+                        <td>Hémochorial</td>
+                        <td>Discoïdale</td>
+                        <td>Échanges directs</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 40px;">📖 Glossaire :</h3>
+            <div class="bullet-point"><strong>Placenta :</strong> Organe d'échange entre mère et fœtus</div>
+            <div class="bullet-point"><strong>Décidualisation :</strong> Réaction tissulaire maternelle au placenta</div>
+            <div class="bullet-point"><strong>Placentomes :</strong> Unités d'échange chez les ruminants</div>
+            <div class="bullet-point"><strong>Endométrial Cups :</strong> Structures temporaires produisant des hormones</div>
+        </div>
+
+        <!-- Slide 12: Bibliographie -->
+        <div class="slide" data-slide="12">
+            <h2>📚 Bibliographie</h2>
+            
+            <div class="bibliography-item">
+                <span class="book-icon">📖</span>
+                <strong>Sisson and Grossman's The Anatomy of the Domestic Animals</strong><br>
+                Dyce et al., 2010
+            </div>
+
+            <div class="bibliography-item">
+                <span class="book-icon">📖</span>
+                <strong>Veterinary Embryology</strong><br>
+                McGeady et al., 2006
+            </div>
+
+            <div class="bibliography-item">
+                <span class="book-icon">📖</span>
+                <strong>Reproduction in Farm Animals</strong><br>
+                Hafez et Hafez, 2000
+            </div>
+
+            <div class="bibliography-item">
+                <span class="book-icon">📄</span>
+                <strong>Articles récents :</strong> Recherches sur la placentation comparée<br>
+                Journal of Veterinary Science
+            </div>
+
+            <div style="text-align: center; margin-top: 60px; font-size: 2em; color: #00ff88;">
+                ✨ Merci de votre attention ! ✨
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">12</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" id="prev-btn">◀ Précédent</button>
+        <button class="nav-button" id="next-btn">Suivant ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+        const slides = document.querySelectorAll('.slide');
+        
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+                
+                if (index + 1 === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index + 1 < currentSlide) {
+                    slide.classList.add('prev');
+                } else {
+                    slide.classList.add('next');
+                }
+            });
+            
+            document.getElementById('current-slide').textContent = currentSlide;
+        }
+        
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+        
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        // Initialize
+        document.getElementById('total-slides').textContent = totalSlides;
+        updateSlide();
+    </script>
+</body>
+</html>
